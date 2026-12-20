@@ -1,0 +1,8 @@
+{
+  "scope": "Matrix 联邦房间 /sync 增量同步：校验 !room:server 标识、next_batch 游标推进、去重计数与 M_LIMIT_EXCEEDED 退避。",
+  "domain": "房间 ID 格式、增量事件数、429 退避毫秒与空同步批次组合。",
+  "mutant": [
+    "next_batch <= since_batch",
+    "next_batch < since_batch"
+  ]
+}
