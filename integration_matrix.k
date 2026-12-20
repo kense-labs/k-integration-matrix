@@ -1,6 +1,6 @@
 namespace integration_matrix;
 import std;
-import .internal.core;
+import .internal.integration_matrix_core;
 
 struct MatrixSyncResult {
     ok:             bool = false,
@@ -26,7 +26,7 @@ fn sync_room(
     http_status:    i64,
     retry_after_ms: i64,
 ) -> MatrixSyncResult {
-    if !core::valid_room_id(room_id) || since_batch < 0 || events_in_page < 0 {
+    if !integration_matrix_core::valid_room_id(room_id) || since_batch < 0 || events_in_page < 0 {
         return MatrixSyncResult { ok: false, rc: 1, .. };
     }
     if http_status == 429 {

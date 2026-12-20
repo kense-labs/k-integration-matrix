@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_matrix_core;
 import std;
 
 fn valid_room_id(r: const u8[:]) -> bool {
