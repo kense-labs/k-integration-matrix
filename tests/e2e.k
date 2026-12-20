@@ -18,5 +18,15 @@ fn main() {
 
     // 03: isolated replay
     assert(integration_matrix::sync_room("!r1:m.org", 0, 1, 1, 200, 0).ok);
+    // diagnostic coverage
+    assert(integration_matrix::matrix_diagnostic(0) == "ok");
+    assert(integration_matrix::matrix_diagnostic(1) == "invalid_matrix_room_id");
+    assert(integration_matrix::matrix_diagnostic(2) == "non_monotonic_sync_batch");
+    assert(integration_matrix::matrix_diagnostic(3) == "m_limit_exceeded_429");
+    assert(integration_matrix::matrix_diagnostic(99) == "unknown_matrix_error");
+    assert(integration_matrix::matrix_diagnostic(-1) == "unknown_matrix_error");
+    // edge coverage
+    let e4 = integration_matrix::sync_room("!abc:kense.dev", 10, 9, 0, 200, 0);
+    assert(!e4.ok && e4.rc == 2);
     print("E2E OK");
 }
