@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `e52acd85920e791e3680d89f4635cc5f96b484c9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `607135f60fd77ec6d7dbff4418b2cfd506f7d43d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Matrix 联邦房间 /sync 增量同步：校验 !room:server 标识、next_batch 游标推进、去重计数与 M_LIMIT_EXCEEDED 退避。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 3 个，为假的有 9 个。
 - 输入边界为房间 ID 格式、增量事件数、429 退避毫秒与空同步批次组合。

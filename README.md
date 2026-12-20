@@ -1,6 +1,6 @@
 # k-integration-matrix
 
-K0587 · 联邦聊天协议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0587 · 联邦聊天协议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Matrix 联邦房间 /sync 增量同步：校验 !room:server 标识、next_batch 游标推进、去重计数与 M_LIMIT_EXCEEDED 退避。
 
@@ -11,7 +11,7 @@ Matrix 联邦房间 /sync 增量同步：校验 !room:server 标识、next_batch
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_matrix;`：
 
 ```sh
-k add kense-labs/k-integration-matrix --version "^0.1.0"
+k add kense-labs/k-integration-matrix --version "^0.1.1"
 k lock
 k audit
 ```
