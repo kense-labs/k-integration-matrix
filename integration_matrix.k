@@ -10,7 +10,7 @@ struct MatrixSyncResult {
     retry_after_ms: i64  = 0,
 }
 
-fn matrix_diagnostic(rc: i64) -> const u8[:] {
+inline fn matrix_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_matrix_room_id"; }
     if rc == 2 { return "non_monotonic_sync_batch"; }
@@ -18,7 +18,7 @@ fn matrix_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_matrix_error";
 }
 
-fn sync_room(
+inline fn sync_room(
     room_id:        const u8[:],
     since_batch:    i64,
     next_batch:     i64,
